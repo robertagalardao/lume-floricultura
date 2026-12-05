@@ -27,8 +27,6 @@ body {
     font-family: 'DM Sans', sans-serif;
 }
 
-/*header*/
-
 .header {
     height: 88px;
     padding: 0 8%;
@@ -68,8 +66,6 @@ body {
 .header-link:hover {
     color: var(--green);
 }
-
-/* HERO */
 
 .hero {
     min-height: 590px;
