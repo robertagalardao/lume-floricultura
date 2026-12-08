@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,13 +19,15 @@
         <nav class="navigation">
             <a href="#inicio">Início</a>
             <a href="#arranjos">Arranjos</a>
+            <a href="#conta">Minha conta</a>
+            <a href="#minhas-encomendas">Encomendas</a>
             <a href="#sobre">Sobre nós</a>
         </nav>
-
-        <a href="#" class="header-link">Minha conta</a>
     </header>
 
     <main>
+
+        <!-- INÍCIO -->
         <section class="hero" id="inicio">
 
             <div class="hero-content">
@@ -43,14 +46,64 @@
             </div>
 
             <div class="hero-image">
-                <img
-                    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200"
-                    alt="Arranjo delicado de flores em tons claros"
-                >
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200"
+                    alt="Arranjo delicado de flores em tons claros">
             </div>
 
         </section>
 
+
+        <!-- CADASTRO E LOGIN -->
+        <section class="account-section" id="conta">
+
+            <div class="section-heading">
+                <span class="eyebrow">SUA CONTA</span>
+                <h2>Faça parte da Lume</h2>
+                <p>Entre ou crie sua conta para realizar encomendas.</p>
+            </div>
+
+            <div class="account-forms">
+
+                <form id="login-form">
+                    <h3>Já tenho uma conta</h3>
+
+                    <input type="email" id="login-email" placeholder="Seu e-mail" required>
+
+                    <input type="password" id="login-senha" placeholder="Sua senha" required>
+
+                    <button type="submit">Entrar</button>
+
+                    <p id="login-message"></p>
+                </form>
+
+
+                <form id="register-form">
+                    <h3>Quero me cadastrar</h3>
+
+                    <input type="text" id="register-nome" placeholder="Seu nome" required>
+
+                    <input type="email" id="register-email" placeholder="Seu e-mail" required>
+
+                    <input type="password" id="register-senha" placeholder="Crie uma senha (mínimo 6 caracteres)"
+                        minlength="6" required>
+
+                    <button type="submit">Criar conta</button>
+
+                    <p id="register-message"></p>
+                </form>
+
+            </div>
+
+            <button type="button" id="logout-button" hidden>
+                Sair da conta
+            </button>
+
+            <p id="account-status"></p>
+
+        </section>
+
+
+        <!-- ARRANJOS -->
         <section class="arrangements" id="arranjos">
 
             <div class="section-heading">
@@ -59,32 +112,58 @@
                 <p>Conheça alguns dos nossos arranjos especiais.</p>
             </div>
 
-            <div class="product-grid">
-
-                <div class="product-grid" id="product-grid">
-                    <p>Carregando nossos arranjos...</p>
-                </div>
+            <div class="product-grid" id="product-grid">
+                <p>Carregando nossos arranjos...</p>
             </div>
 
         </section>
 
+
+        <!-- MINHAS ENCOMENDAS -->
+        <section class="orders-section" id="minhas-encomendas">
+
+            <div class="section-heading">
+                <span class="eyebrow">SEUS PEDIDOS</span>
+                <h2>Minhas encomendas.</h2>
+                <p>Acompanhe seus pedidos na Lume.</p>
+            </div>
+
+            <div id="orders-list">
+                <p>Faça login para consultar suas encomendas.</p>
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE -->
         <section class="about" id="sobre">
+
             <span class="eyebrow">SOBRE A LUME</span>
+
             <h2>Cada flor conta uma história.</h2>
+
             <p>
                 Acreditamos que flores são uma forma especial de demonstrar
                 carinho. Por isso, criamos arranjos com cuidado, beleza
                 e atenção a cada detalhe.
             </p>
+
         </section>
 
     </main>
 
+
+    <!-- RODAPÉ -->
     <footer class="footer">
+
         <a href="index.html" class="logo">lume<span>.</span></a>
+
         <p>Flores para momentos especiais.</p>
+
         <small>© 2026 Lume Floricultura. Projeto acadêmico.</small>
+
     </footer>
 
 </body>
+
 </html>

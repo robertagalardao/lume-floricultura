@@ -1,8 +1,20 @@
-//inicia o servidor na porta 3001
+
+const https = require("https");
+const fs = require("fs");
+const path = require("path");
 const app = require("./app");
+
+const opcoes = {
+    key: fs.readFileSync(
+        path.join(__dirname, "certificados/chave-privada.pem")
+    ),
+    cert: fs.readFileSync(
+        path.join(__dirname, "certificados/certificado.pem")
+    )
+};
 
 const PORT = 3001;
 
-app.listen(PORT, () => {
-    console.log(`Servidor da Lume rodando na porta ${PORT}`);
+https.createServer(opcoes, app).listen(PORT, () => {
+    console.log(`Servidor HTTPS da Lume rodando em https://localhost:${PORT}`);
 });
