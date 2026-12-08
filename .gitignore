@@ -1,1 +1,4 @@
 node_modules
+backend/lume.db
+backend/lume.db-shm
+backend/lume.db-wal
