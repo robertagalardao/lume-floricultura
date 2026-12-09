@@ -3,6 +3,7 @@ const db = require("./database");
 const path = require("path");
 const session = require("express-session");
 const bcrypt = require("bcrypt");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -20,8 +21,6 @@ app.use(session({
         maxAge: 1000 * 60 * 60 * 2
     }
 }));
-
-app.use(express.static(path.join(__dirname, "../frontend")));
 
 //middleware para proteger rotas
 function autenticarUsuario(req, res, next) {
@@ -52,23 +51,10 @@ app.get("/api/area-restrita", autenticarUsuario, (req, res) => {
     });
 });
 
-// Configuração das sessões dos usuários
-app.use(session({
-    secret: process.env.SESSION_SECRET || "lume-chave-desenvolvimento",
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        httpOnly: true,
-        secure: false,
-        sameSite: "lax",
-        maxAge: 1000 * 60 * 60 * 2
-    }
-}));
+app.use("/api", authRoutes);
 
 //acesso aos arquivos do frontend
 app.use(express.static(path.join(__dirname, "../frontend")));
-
-app.use(express.json());
 
 // Rota inicial
 app.get("/", (req, res) => {
@@ -246,169 +232,6 @@ app.delete("/api/arranjos/:id", autenticarUsuario, exigirAdmin, (req, res) => {
         });
     }
 });
-
-//cadastrar usuário
-app.post("/api/usuarios", async (req, res) => {
-    try {
-        const { nome, email, senha } = req.body;
-
-        // Validar os campos
-        if (
-            !nome ||
-            !email ||
-            !senha ||
-            typeof nome !== "string" ||
-            typeof email !== "string" ||
-            typeof senha !== "string"
-        ) {
-            return res.status(400).json({
-                erro: "Preencha todos os campos corretamente."
-            });
-        }
-
-        if (nome.trim().length < 2 || senha.length < 6) {
-            return res.status(400).json({
-                erro: "Nome deve ter pelo menos 2 caracteres e senha, 6."
-            });
-        }
-
-        const emailNormalizado = email.trim().toLowerCase();
-
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNormalizado)) {
-            return res.status(400).json({
-                erro: "E-mail inválido."
-            });
-        }
-
-        // Verificar se o e-mail já está cadastrado
-        const usuarioExistente = db.prepare(
-            "SELECT id FROM usuarios WHERE email = ?"
-        ).get(emailNormalizado);
-
-        if (usuarioExistente) {
-            return res.status(409).json({
-                erro: "Este e-mail já está cadastrado."
-            });
-        }
-
-        // Criar hash da senha
-        const senhaHash = await bcrypt.hash(senha, 10);
-
-        // Salvar usuário no banco
-        const resultado = db.prepare(`
-            INSERT INTO usuarios (nome, email, senha_hash)
-            VALUES (?, ?, ?)
-        `).run(nome.trim(), emailNormalizado, senhaHash);
-
-        res.status(201).json({
-            mensagem: "Usuário cadastrado com sucesso!",
-            usuario: {
-                id: resultado.lastInsertRowid,
-                nome: nome.trim(),
-                email: emailNormalizado
-            }
-        });
-
-    } catch (erro) {
-        console.error(erro);
-
-        res.status(500).json({
-            erro: "Erro ao cadastrar usuário."
-        });
-    }
-});
-
-
-// Login do usuário
-app.post("/api/login", async (req, res) => {
-    try {
-        const { email, senha } = req.body;
-
-        if (
-            typeof email !== "string" ||
-            typeof senha !== "string" ||
-            !email.trim() ||
-            !senha
-        ) {
-            return res.status(400).json({
-                erro: "Informe e-mail e senha."
-            });
-        }
-
-        const emailNormalizado = email.trim().toLowerCase();
-
-        const usuario = db.prepare(
-            "SELECT * FROM usuarios WHERE email = ?"
-        ).get(emailNormalizado);
-
-        if (!usuario) {
-            return res.status(401).json({
-                erro: "E-mail ou senha incorretos."
-            });
-        }
-
-        const senhaCorreta = await bcrypt.compare(
-            senha,
-            usuario.senha_hash
-        );
-
-        if (!senhaCorreta) {
-            return res.status(401).json({
-                erro: "E-mail ou senha incorretos."
-            });
-        }
-
-        req.session.usuario = {
-            id: usuario.id,
-            nome: usuario.nome,
-            email: usuario.email,
-            tipo: usuario.tipo
-        };
-
-        res.status(200).json({
-            mensagem: "Login realizado com sucesso!",
-            usuario: req.session.usuario
-        });
-
-    } catch (erro) {
-        console.error(erro);
-
-        res.status(500).json({
-            erro: "Erro ao realizar login."
-        });
-    }
-});
-
-// Verificar usuário autenticado
-app.get("/api/usuario", (req, res) => {
-    if (!req.session.usuario) {
-        return res.status(401).json({
-            erro: "Usuário não autenticado."
-        });
-    }
-
-    res.status(200).json({
-        usuario: req.session.usuario
-    });
-});
-
-// Logout do usuário
-app.post("/api/logout", (req, res) => {
-    req.session.destroy((erro) => {
-        if (erro) {
-            return res.status(500).json({
-                erro: "Erro ao encerrar a sessão."
-            });
-        }
-
-        res.clearCookie("connect.sid");
-
-        res.status(200).json({
-            mensagem: "Logout realizado com sucesso!"
-        });
-    });
-});
-
 
  // Criar uma encomenda
 app.post("/api/encomendas", autenticarUsuario, (req, res) => {
