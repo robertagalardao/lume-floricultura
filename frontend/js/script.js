@@ -173,6 +173,8 @@ async function verificarUsuario() {
     const status = document.getElementById("account-status");
     const logoutButton = document.getElementById("logout-button");
     const lista = document.getElementById("orders-list");
+    const accountForms = document.querySelector(".account-forms");
+    const accountHeading = document.querySelector("#conta .section-heading");
 
     if (resposta.ok) {
         const dados = await resposta.json();
@@ -180,11 +182,18 @@ async function verificarUsuario() {
         status.textContent = `Olá, ${dados.usuario.nome}!`;
         logoutButton.hidden = false;
 
+        accountForms.hidden = true;
+        accountHeading.hidden = true;
+
         carregarEncomendas();
 
     } else {
         status.textContent = "Você ainda não está logado.";
         logoutButton.hidden = true;
+
+        accountForms.hidden = false;
+        accountHeading.hidden = false;
+
         lista.innerHTML = "<p>Faça login para consultar suas encomendas.</p>";
     }
 }

@@ -465,3 +465,54 @@ body {
     background-color: #505D48;
 }
 
+[hidden] {
+    display: none !important;
+}
+
+/* Painel da conta quando estiver logado */
+#conta:has(.account-forms[hidden]) {
+    max-width: 520px;
+    margin: 60px auto;
+    padding: 40px 30px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Saudação */
+#conta:has(.account-forms[hidden]) #account-status {
+    order: 1;
+    margin: 0;
+    color: #68785f;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* Botão sair */
+#conta:has(.account-forms[hidden]) #logout-button {
+    order: 2;
+    margin: 8px 0 0;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #68785f;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#conta:has(.account-forms[hidden]) #logout-button:hover {
+    background: #53634b;
+}
+
+/* Elementos ocultos */
+[hidden] {
+    display: none !important;
+}
+
