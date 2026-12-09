@@ -1,3 +1,5 @@
+//prepara e disponibiliza o banco para o controller de encomendas realizar as operações
+
 const Database = require("better-sqlite3");
 const path = require("path");
 
@@ -43,7 +45,7 @@ db.exec(`
     );
 `);
 
-// Inserir arranjos iniciais apenas se a tabela estiver vazia
+//inserir arranjos iniciais apenas se a tabela estiver vazia
 const totalArranjos = db.prepare(
     "SELECT COUNT(*) AS total FROM arranjos"
 ).get();
@@ -76,6 +78,7 @@ if (totalArranjos.total === 0) {
     );
 }
 
+//console para indicar que o banco de dados foi conectado com sucesso
 console.log("Banco de dados da Lume conectado!");
 
 module.exports = db;

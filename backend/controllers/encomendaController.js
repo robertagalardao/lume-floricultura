@@ -1,7 +1,7 @@
-
+//lógica de negócio para o gerenciamento de encomendas, executa as operações no banco de dados
 const db = require("../database");
 
-// CRIAR ENCOMENDA
+//cria uma nova encomenda
 function criarEncomenda(req, res) {
     try {
         const { arranjo_id, quantidade } = req.body;
@@ -59,7 +59,7 @@ function criarEncomenda(req, res) {
     }
 }
 
-// LISTAR ENCOMENDAS
+//lista/faz select de todas as encomendas do usuário logado
 function listarEncomendas(req, res) {
     try {
         const encomendas = db.prepare(`
@@ -87,7 +87,7 @@ function listarEncomendas(req, res) {
     }
 }
 
-// CANCELAR ENCOMENDA
+//cancela uma encomenda do usuário logado, se ela estiver pendente
 function cancelarEncomenda(req, res) {
     try {
         const id = Number(req.params.id);
@@ -133,6 +133,7 @@ function cancelarEncomenda(req, res) {
     }
 }
 
+//exporta as funções do controller de encomendas
 module.exports = {
     criarEncomenda,
     listarEncomendas,
