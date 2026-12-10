@@ -93,7 +93,9 @@ function excluirArranjo(req, res) {
         const id = Number(req.params.id);
 
         if (!Number.isInteger(id) || id <= 0) {
-            return res.status(400).json({ erro: "ID inválido." });
+            return res.status(400).json({
+                erro: "ID inválido."
+            });
         }
 
         const existente = db.prepare(
@@ -106,12 +108,29 @@ function excluirArranjo(req, res) {
             });
         }
 
-        db.prepare("DELETE FROM arranjos WHERE id = ?").run(id);
+        const possuiEncomendas = db.prepare(`
+            SELECT id FROM encomendas
+            WHERE arranjo_id = ?
+            LIMIT 1
+        `).get(id);
 
-        res.status(204).end();
+        if (possuiEncomendas) {
+            return res.status(409).json({
+                erro: "Não é possível excluir um arranjo que possui encomendas."
+            });
+        }
+
+        db.prepare(
+            "DELETE FROM arranjos WHERE id = ?"
+        ).run(id);
+
+        return res.status(204).end();
+
     } catch (erro) {
         console.error(erro);
-        res.status(500).json({ erro: "Erro ao excluir arranjo." });
+        return res.status(500).json({
+            erro: "Erro ao excluir arranjo."
+        });
     }
 }
 
