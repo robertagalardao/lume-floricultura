@@ -4,13 +4,13 @@ const router = express.Router();
 const encomendaController = require("../controllers/encomendaController");
 const { autenticarUsuario } = require("../middleware/authMiddleware");
 
-// CRIAR ENCOMENDA
+//criar encomenda
 router.post("/", autenticarUsuario, encomendaController.criarEncomenda);
 
-// LISTAR ENCOMENDAS
+//listar encomendas
 router.get("/", autenticarUsuario, encomendaController.listarEncomendas);
 
-// CANCELAR ENCOMENDA
+//cancelar encomenda    
 router.patch("/:id/cancelar", autenticarUsuario, encomendaController.cancelarEncomenda);
 
 module.exports = router;

@@ -183,7 +183,7 @@ A configuração está no arquivo `backend/database.js`. Ao iniciar a aplicaçã
 - `nome`: nome do arranjo.
 - `descricao`: descrição.
 - `preco`: preço.
-- `imagem`: arquivo de imagem.
+- `imagem`: caminho ou referência da imagem do arranjo.
 - `disponivel`: indica se o arranjo está disponível.
 - `criado_em`: data de criação.
 

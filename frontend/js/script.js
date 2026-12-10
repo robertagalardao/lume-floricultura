@@ -253,12 +253,13 @@ async function carregarEncomendas() {
                         { method: "PATCH" }
                     );
 
-                    if (cancelamento.ok) {
-                        alert("Encomenda cancelada!");
-                        carregarEncomendas();
-                    } else {
-                        alert("Não foi possível cancelar a encomenda.");
-                    }
+                    const dados = await cancelamento.json();
+
+                    if (!cancelamento.ok) {
+                        throw new Error(dados.erro || "Não foi possível cancelar a encomenda.");
+                    } 
+                    alert("Encomenda cancelada!");
+                    carregarEncomendas();
                 });
             }
 
