@@ -1,6 +1,22 @@
+# Dependências
 node_modules/
+
+# Banco de dados SQLite
 backend/lume.db
 backend/lume.db-shm
 backend/lume.db-wal
+
+# Certificados e chaves locais
 backend/certificados/*.pem
+backend/certificados/*.key
+
+# Cookies e arquivos de sessão
 cookies.txt
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db

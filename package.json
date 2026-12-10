@@ -1,15 +1,21 @@
+
 {
-  "name": "lume",
+  "name": "lume-floricultura",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Aplicação web de floricultura com API REST, autenticação e SQLite.",
+  "main": "backend/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node backend/index.js",
     "dev": "nodemon backend/index.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "floricultura",
+    "nodejs",
+    "express",
+    "sqlite",
+    "api-rest"
+  ],
+  "author": "Roberta Elis Galardão",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
